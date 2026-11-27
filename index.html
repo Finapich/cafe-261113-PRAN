@@ -4,146 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>まちかどカフェ｜駅前の小さなカフェ</title>
-<style>
-  :root {
-    --brown: #3a2a20;
-    --brown-soft: #8a6f5a;
-    --cream: #f5f1ea;
-    --cream-dark: #f1e6da;
-    --gold: #e0a64b;
-    --price: #b5651d;
-    --white: #ffffff;
-    --footer: #2a2a2a;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-  body {
-    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
-    background: var(--cream);
-    color: var(--brown);
-    line-height: 1.7;
-  }
-  a { color: inherit; }
-  .container { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 72px 0; }
-  h2 { text-align: center; font-size: 2rem; margin-bottom: 40px; }
-
-  /* Banner */
-  .banner {
-    background: var(--gold); text-align: center;
-    padding: 14px 16px; font-weight: 700;
-  }
-
-  /* Header */
-  header {
-    background: var(--brown); color: var(--white);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 20px 48px; position: sticky; top: 0; z-index: 10;
-  }
-  .logo { font-size: 1.9rem; font-weight: 800; text-decoration: none; }
-  nav { display: flex; gap: 32px; }
-  nav a { text-decoration: none; font-size: 1.2rem; font-weight: 600; }
-  nav a:hover { color: var(--gold); }
-  .btn-reserve {
-    background: var(--gold); color: var(--brown); text-decoration: none;
-    font-weight: 800; font-size: 1.2rem; padding: 14px 32px; border-radius: 40px;
-  }
-
-  /* Hero */
-  .hero { background: var(--cream-dark); text-align: center; padding: 110px 24px; }
-  .hero h1 { font-size: 3rem; margin-bottom: 24px; }
-  .hero p { color: #6b5547; font-size: 1.2rem; }
-
-  /* Limited bar */
-  .limited {
-    background: var(--brown); color: var(--white); text-align: center;
-    padding: 26px 16px; font-size: 1.4rem;
-  }
-  .limited .tag {
-    background: var(--gold); color: var(--brown); font-size: 1rem; font-weight: 800;
-    padding: 6px 16px; border-radius: 30px; margin-right: 12px;
-  }
-
-  /* Menu cards (equal height) */
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  .card {
-    background: var(--white); border-radius: 20px; padding: 40px 28px;
-    text-align: center; display: flex; flex-direction: column;
-  }
-  .card h3 { font-size: 1.4rem; margin-bottom: 16px; }
-  .card p { color: #6b5547; margin-bottom: 16px; }
-  .price { color: var(--price); font-size: 1.9rem; font-weight: 800; margin-top: auto; margin-bottom: 20px; }
-  .btn-order {
-    align-self: center; background: transparent; color: var(--brown);
-    border: 3px solid var(--brown); border-radius: 10px;
-    padding: 12px 32px; font-size: 1.2rem; font-weight: 700; cursor: pointer;
-    text-decoration: none;
-  }
-  .btn-order:hover { background: var(--brown); color: var(--white); }
-
-  /* News */
-  .news-list { list-style: none; }
-  .news-list li {
-    display: flex; gap: 24px; padding: 22px 0;
-    border-bottom: 2px dashed #d9c3b0; font-size: 1.3rem;
-  }
-  .news-list time { color: var(--brown-soft); white-space: nowrap; }
-
-  /* Access */
-  .access-table {
-    width: 100%; border-collapse: collapse; background: var(--white);
-  }
-  .access-table th, .access-table td {
-    padding: 24px; text-align: left; border-bottom: 1px solid #e8ddd2; font-size: 1.3rem;
-  }
-  .access-table th { width: 30%; color: var(--brown-soft); }
-
-  /* Contact */
-  .form { max-width: 720px; margin: 0 auto; }
-  .form label { display: block; font-weight: 800; font-size: 1.2rem; margin: 24px 0 10px; }
-  .form input, .form textarea {
-    width: 100%; padding: 18px; font-size: 1.1rem; font-family: inherit;
-    border: 1px solid #d9c3b0; border-radius: 10px; background: var(--white);
-  }
-  .form textarea { min-height: 180px; resize: vertical; }
-  .form button {
-    width: 100%; margin-top: 32px; padding: 22px; font-size: 1.3rem; font-weight: 700;
-    background: var(--brown); color: var(--white); border: none; border-radius: 10px; cursor: pointer;
-  }
-  .form button:hover { background: #523b2d; }
-
-  /* Footer (always last, full width) */
-  footer { background: var(--footer); color: #eee; text-align: center; padding: 56px 24px 32px; }
-  footer .f-name { font-size: 1.8rem; margin-bottom: 16px; }
-  footer .f-info { color: #ccc; margin-bottom: 24px; }
-  .social { display: flex; justify-content: center; gap: 24px; margin-bottom: 24px; }
-  .social a { font-size: 1.1rem; }
-  .f-top { display: inline-block; margin-bottom: 24px; }
-  .copy { color: #aaa; font-size: 0.95rem; }
-
-  /* Mobile */
-  @media (max-width: 800px) {
-    header { padding: 14px 16px; flex-wrap: wrap; gap: 10px; }
-    nav { gap: 16px; order: 3; width: 100%; justify-content: center; }
-    nav a { font-size: 1rem; }
-    .logo { font-size: 1.4rem; }
-    .btn-reserve { font-size: 1rem; padding: 10px 20px; }
-    .hero h1 { font-size: 2rem; }
-    .cards { grid-template-columns: 1fr; gap: 24px; }
-    .news-list li { flex-direction: column; gap: 4px; font-size: 1.1rem; }
-    .access-table th, .access-table td { font-size: 1.05rem; padding: 16px; }
-  }
-</style>
+<link rel="stylesheet" href="css/main.css">
 </head>
 <body id="top">
 
-  <!-- 1. Banner -->
+  <!-- お知らせバナー -->
   <div class="banner">11月は、ホットドリンクが全品50円引きです。</div>
 
-  <!-- 2. Header -->
-  <header>
-    <a class="logo" href="#top">まちかどカフェ</a>
-    <nav>
+  <!-- ヘッダー -->
+  <header class="header">
+    <a class="logo" href="#top"><span class="logo__icon">☕</span>まちかどカフェ</a>
+    <nav class="nav">
       <a href="#menu">メニュー</a>
       <a href="#access">アクセス</a>
       <a href="#news">お知らせ</a>
@@ -152,101 +23,126 @@
   </header>
 
   <main>
-    <!-- 3. Hero -->
-    <div class="hero">
-      <h1>今日も、いつもの一杯を。</h1>
-      <p>駅から歩いて3分。朝8時から開いている、町の小さなカフェです。</p>
-    </div>
+    <!-- ヒーロー -->
+    <section class="hero">
+      <h1 class="hero__title">今日も、いつもの一杯を。</h1>
+      <p class="hero__text">駅から歩いて3分。朝8時から開いている、町の小さなカフェです。</p>
+    </section>
 
-    <!-- 4. Limited item -->
+    <!-- 期間限定 -->
     <div class="limited">
-      <span class="tag">期間限定</span>冬のチョコレートラテ　¥580
+      <span class="limited__tag">期間限定</span>
+      <span>冬のチョコレートラテ　¥580</span>
     </div>
 
-    <!-- 5. Menu -->
-    <section id="menu">
-      <div class="container">
-        <h2>おすすめメニュー</h2>
-        <div class="cards">
-          <div class="card">
-            <h3>ブレンドコーヒー</h3>
-            <p>毎朝お店で焙煎する、香りのいい一杯。</p>
-            <div class="price">¥450</div>
-            <a class="btn-order" href="#contact">注文する</a>
-          </div>
-          <div class="card">
-            <h3>カフェラテ</h3>
-            <p>ミルクたっぷりの、やさしい味。</p>
-            <div class="price">¥520</div>
-            <a class="btn-order" href="#contact">注文する</a>
-          </div>
-          <div class="card">
-            <h3>チーズケーキ</h3>
-            <p>しっとり濃厚な、店長の自信作。</p>
-            <div class="price">¥480</div>
-            <a class="btn-order" href="#contact">注文する</a>
-          </div>
-        </div>
+    <!-- おすすめメニュー -->
+    <section class="section" id="menu">
+      <h2 class="section__title">おすすめメニュー</h2>
+      <div class="cards">
+        <article class="card">
+          <h3 class="card__name">ブレンドコーヒー</h3>
+          <p class="card__text">毎朝お店で焙煎する、香りのいい一杯。</p>
+          <p class="card__price">¥450</p>
+          <a class="btn-order" href="#contact">注文する</a>
+        </article>
+        <article class="card">
+          <h3 class="card__name">カフェラテ</h3>
+          <p class="card__text">ミルクたっぷりの、やさしい味。</p>
+          <p class="card__price">¥520</p>
+          <a class="btn-order" href="#contact">注文する</a>
+        </article>
+        <article class="card">
+          <h3 class="card__name">チーズケーキ</h3>
+          <p class="card__text">しっとり濃厚な、店長の自信作。</p>
+          <p class="card__price">¥480</p>
+          <a class="btn-order" href="#contact">注文する</a>
+        </article>
+        <article class="card">
+          <h3 class="card__name">季節のタルト</h3>
+          <p class="card__text">季節のくだものをのせたタルト。</p>
+          <p class="card__price">¥550</p>
+          <a class="btn-order" href="#contact">注文する</a>
+        </article>
       </div>
     </section>
 
-    <!-- 6. News (only once) -->
-    <section id="news">
-      <div class="container">
-        <h2>お知らせ</h2>
-        <ul class="news-list">
-          <li><time datetime="2026-11-10">2026.11.10</time><span>冬のチョコレートラテをはじめました。</span></li>
-          <li><time datetime="2026-11-01">2026.11.01</time><span>年末年始の営業時間のお知らせ</span></li>
-        </ul>
-      </div>
+    <!-- お店のこだわり -->
+    <section class="point">
+      <h2 class="point__title">まちかどカフェの3つのこだわり</h2>
+      <ul class="point__list">
+        <li class="point__item">毎朝、お店で豆を焙煎</li>
+        <li class="point__item">牛乳は近くの牧場から</li>
+        <li class="point__item">ケーキは全部手づくり</li>
+      </ul>
     </section>
 
-    <!-- 7. Access -->
-    <section id="access">
-      <div class="container">
-        <h2>アクセス</h2>
-        <table class="access-table">
-          <tr><th>住所</th><td>東京都まちかど市1-2-3</td></tr>
-          <tr><th>営業時間</th><td>8:00〜20:00</td></tr>
-          <tr><th>定休日</th><td>水曜日</td></tr>
-        </table>
-      </div>
+    <!-- お知らせ -->
+    <section class="section section--narrow" id="news">
+      <h2 class="section__title">お知らせ</h2>
+      <ul class="news-list">
+        <li class="news-list__item">
+          <time datetime="2026-11-10">2026.11.10</time>
+          <span>冬のチョコレートラテをはじめました。</span>
+        </li>
+        <li class="news-list__item">
+          <time datetime="2026-11-01">2026.11.01</time>
+          <span>年末年始の営業時間のお知らせ</span>
+        </li>
+      </ul>
     </section>
 
-    <!-- 8. Contact -->
-    <section id="contact">
-      <div class="container">
-        <h2>お問い合わせ</h2>
-        <form class="form" action="#" method="post">
-          <label for="name">お名前</label>
-          <input type="text" id="name" name="name" required>
+    <!-- アクセス -->
+    <section class="section section--narrow" id="access">
+      <h2 class="section__title">アクセス</h2>
+      <table class="access-table">
+        <tr><th>住所</th><td>東京都まちかど市1-2-3</td></tr>
+        <tr><th>営業時間</th><td>8:00〜20:00</td></tr>
+        <tr><th>定休日</th><td>水曜日</td></tr>
+      </table>
+      <p class="map-link">
+        <a href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E3%81%BE%E3%81%A1%E3%81%8B%E3%81%A9%E5%B8%821-2-3" target="_blank" rel="noopener">地図を見る</a>
+      </p>
+    </section>
 
-          <label for="email">メールアドレス</label>
-          <input type="email" id="email" name="email" required>
+    <!-- お問い合わせ -->
+    <section class="section section--form" id="contact">
+      <h2 class="section__title">お問い合わせ</h2>
+      <form class="form" action="#" method="post">
+        <label class="form__label" for="name">お名前</label>
+        <input class="form__input" type="text" id="name" name="name">
 
-          <label for="message">ご用件</label>
-          <textarea id="message" name="message" required></textarea>
+        <label class="form__label" for="email">メールアドレス</label>
+        <input class="form__input" type="email" id="email" name="email">
 
-          <button type="submit">送信する</button>
-        </form>
-      </div>
+        <label class="form__label" for="message">ご用件</label>
+        <textarea class="form__input form__textarea" id="message" name="message"></textarea>
+
+        <button class="form__button" type="submit">送信する</button>
+      </form>
     </section>
   </main>
 
-  <!-- 9. Footer (last element on the page) -->
-  <footer>
-    <div class="f-name">まちかどカフェ</div>
-    <div class="f-info">
+  <!-- フッター（いちばん最後） -->
+  <footer class="footer">
+    <p class="footer__name">まちかどカフェ</p>
+    <p class="footer__info">
       営業時間　8:00〜20:00<br>
       定休日　水曜日
-    </div>
-    <div class="social">
+    </p>
+    <p class="footer__contact"><a href="#contact">お問い合わせ</a></p>
+    <p class="footer__sns">
       <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://x.com/" target="_blank" rel="noopener">X</a>
-    </div>
-    <a class="f-top" href="#top">トップへ</a>
-    <div class="copy">© 2026 まちかどカフェ</div>
+    </p>
+    <p class="footer__links">
+      <a href="#top">トップへ</a>
+      <a href="#contact">お問い合わせ</a>
+    </p>
+    <p class="footer__copy">© 2026 まちかどカフェ</p>
   </footer>
+
+  <!-- ページの先頭へボタン -->
+  <a class="to-top" href="#top" aria-label="ページの先頭へ">↑</a>
 
 </body>
 </html>
