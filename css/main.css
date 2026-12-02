@@ -114,3 +114,8 @@
   width: 30%;
   color: #8a7560;
 }
+
+.menu__button:hover {
+  background: #3b2a20;
+  color: #fff;
+}
